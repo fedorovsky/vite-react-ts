@@ -1,9 +1,7 @@
-import * as React from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
 import * as Styled from './title.styled.ts';
 
-export interface TitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  children?: React.ReactNode;
-}
+export type TitleProps = ComponentPropsWithoutRef<'h3'>;
 
 export const Title = (props: TitleProps) => {
   return <Styled.Title {...props} />;

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { styled } from 'styled-components';
-import { Card, Root } from '@/components/card';
+import { Card, Root, Title } from '@/components/card';
 
 interface CustomTitle {
   children: React.ReactNode;
@@ -8,9 +8,9 @@ interface CustomTitle {
 }
 
 const CustomTitle = ({ children, color }: CustomTitle) => (
-  <div style={{ color }} data-custom="custom">
+  <Title style={{ color }} data-custom="custom">
     {children}
-  </div>
+  </Title>
 );
 
 const CustomRoot = styled(Root)`
