@@ -1,39 +1,41 @@
-import * as React from 'react';
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import { Root } from './root';
 import { Title } from './title';
 import { Description } from './description';
 
-export interface CardProps<
-  TRoot extends React.ElementType = typeof Root,
-  TTitle extends React.ElementType = typeof Title,
-  TDescription extends React.ElementType = typeof Description,
-> {
-  title: string;
-  description: string;
+// Card provides children for every slot.
+type SlotProps<T extends ElementType> = Omit<
+  ComponentPropsWithoutRef<T>,
+  'children'
+> & { children?: never };
 
-  /**
-   * Slots
-   */
+export interface CardProps<
+  TRoot extends ElementType = typeof Root,
+  TTitle extends ElementType = typeof Title,
+  TDescription extends ElementType = typeof Description,
+> {
+  title: ReactNode;
+  description: ReactNode;
+
+  /** Components used to render each part of the card. */
   slots?: {
     root?: TRoot;
     title?: TTitle;
     description?: TDescription;
   };
 
-  /**
-   * Slot Props
-   */
+  /** Props inferred from the corresponding slot component. */
   slotProps?: {
-    root?: React.ComponentPropsWithoutRef<TRoot>;
-    title?: React.ComponentPropsWithoutRef<TTitle>;
-    description?: React.ComponentPropsWithoutRef<TDescription>;
+    root?: SlotProps<TRoot>;
+    title?: SlotProps<TTitle>;
+    description?: SlotProps<TDescription>;
   };
 }
 
 export const Card = <
-  TRoot extends React.ElementType = typeof Root,
-  TTitle extends React.ElementType = typeof Title,
-  TDescription extends React.ElementType = typeof Description,
+  TRoot extends ElementType = typeof Root,
+  TTitle extends ElementType = typeof Title,
+  TDescription extends ElementType = typeof Description,
 >({
   title,
   description,
@@ -54,13 +56,9 @@ export const Card = <
 
   return (
     <RootSlot {...rootSlotProps}>
-      <TitleSlot {...titleSlotProps}>
-        {titleSlotProps?.children ?? title}
-      </TitleSlot>
+      <TitleSlot {...titleSlotProps}>{title}</TitleSlot>
 
-      <DescriptionSlot {...descriptionSlotProps}>
-        {descriptionSlotProps?.children ?? description}
-      </DescriptionSlot>
+      <DescriptionSlot {...descriptionSlotProps}>{description}</DescriptionSlot>
     </RootSlot>
   );
 };

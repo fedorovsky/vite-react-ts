@@ -23,14 +23,14 @@ export default function App() {
       <Card title="Lorem Ipsum" description="Lorem ipsum dolor" />
       <br />
       <Card
-        title="Lorem Ipsum"
-        description="Lorem ipsum dolor"
+        title={<strong>Slot Title</strong>}
+        description="Slot Description"
         slotProps={{
           title: {
-            children: 'Slot Title',
+            className: 'accent',
           },
           description: {
-            children: 'Slot Description',
+            style: { color: 'gray' },
           },
         }}
       />
@@ -50,7 +50,6 @@ export default function App() {
             },
           },
           title: {
-            children: 'Slot Custom Title',
             color: 'blue',
           },
         }}
