@@ -1,5 +1,3 @@
-json-api: http://localhost:8000/  
-
 ## Playground  
 [playground](https://github.com/fedorovsky/vite-react-ts/tree/playground)  
 
